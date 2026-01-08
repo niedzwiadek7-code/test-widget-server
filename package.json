@@ -1,0 +1,14 @@
+{
+  "name": "widget-test-server",
+  "version": "1.0.0",
+  "description": "Minimal Express server serving a Hello World HTML page",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
