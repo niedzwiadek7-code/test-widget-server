@@ -3,22 +3,219 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Hello</title>
+    <title>Hello — Long page</title>
     <style>
-      body { font-family: system-ui, Arial, sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
-      .card { text-align:center; }
+      /* Reset + base */
+      :root{--bg:#f7f8fb;--card:#ffffff;--muted:#6b7280;--accent:#2563eb}
+      *{box-sizing:border-box}
+      html,body{height:100%;margin:0}
+      body{
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background:linear-gradient(180deg,#f7f8fb 0%, #eef2ff 100%);
+        color:#0f172a;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        line-height:1.6;
+      }
+
+      /* Layout */
+      header{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:saturate(120%) blur(6px);border-bottom:1px solid rgba(15,23,42,0.06);z-index:40}
+      .container{max-width:1000px;margin:0 auto;padding:28px 20px}
+      nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .brand{font-weight:700;color:var(--accent)}
+      .nav-links{display:flex;gap:14px}
+      .nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+
+      /* Hero */
+      .hero{display:flex;gap:32px;align-items:center;padding:48px 0}
+      .hero .left{flex:1}
+      .hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.05}
+      .hero p{margin:0;color:var(--muted);font-size:16px}
+      .cta{margin-top:18px}
+      .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+
+      .hero .right{width:420px;max-width:40%;background:linear-gradient(180deg,#fff,#fbfdff);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.08)}
+      .stat{display:flex;gap:12px;align-items:center}
+      .stat strong{font-size:20px}
+
+      /* Sections */
+      section{padding:36px 0}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+      .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+      .card h3{margin:0 0 8px}
+      .card p{margin:0;color:var(--muted)}
+
+      /* Article content - long scrollable text */
+      .article{background:var(--card);padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+      .article h2{margin-top:0}
+      .large-image{width:100%;height:280px;background:linear-gradient(90deg,#e6eefc,#eef8ff);border-radius:10px;margin:14px 0}
+
+      /* Footer */
+      footer{padding:36px 0;color:var(--muted)}
+
+      /* Utilities */
+      .muted{color:var(--muted)}
+      .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+      /* Make sure page scrolls even on small content screens */
+      main{min-height:70vh}
+
+      @media (max-width:720px){
+        .hero{flex-direction:column}
+        .hero .right{max-width:100%;width:100%}
+        .grid-2{grid-template-columns:1fr}
+      }
     </style>
   </head>
   <body>
-    <div class="card">
-      <h1>Hello, world!</h1>
-      <p>This is a minimal Express server serving static HTML.</p>
-    </div>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="brand">HelloExpress</div>
+          <div class="nav-links" aria-hidden="true">
+             <a href="#about">About</a>
+             <a href="#features">Features</a>
+             <a href="#articles">Articles</a>
+             <a href="#contact">Contact</a>
+           </div>
+         </nav>
+       </div>
+     </header>
+
+    <section id="about">
+      <div class="container">
+        <h2>About this demo</h2>
+        <p class="muted">This page is a generated, scrollable demo intended to show a long-form static page served by Express. It includes sections, cards, articles, and filler content so you can test scrolling, anchors, and layout behavior across screen sizes.</p>
+        <div style="height:8px"></div>
+        <div class="card">
+          <h3>Purpose</h3>
+          <p>Use this as a local test page when building or debugging static asset serving in your Express app.</p>
+        </div>
+        <div style="height:12px"></div>
+      </div>
+    </section>
+
+    <main>
+      <div class="container">
+        <div class="hero">
+          <div class="left">
+            <h1>Welcome — a long scrollable Hello page</h1>
+            <p>Explore this minimal Express-served static page. It contains multiple sections, example cards, and long article text so you can test scrolling behaviour and layout.</p>
+            <div class="cta"><a class="btn" href="#articles">Read long article</a></div>
+          </div>
+
+          <aside class="right">
+            <div class="stat"><div><strong>1,234</strong></div><div class="muted">visitors this week</div></div>
+            <div style="height:12px"></div>
+            <div class="stat"><div><strong>98%</strong></div><div class="muted">satisfaction</div></div>
+          </aside>
+        </div>
+
+        <section id="features">
+          <h2>Core features</h2>
+          <p class="muted">Small demonstration of content sections to make the page feel like a real site.</p>
+          <div style="height:12px"></div>
+          <div class="cards">
+            <div class="card">
+              <h3>Static assets</h3>
+              <p>Serve HTML, CSS, JS and images from a directory using Express's static middleware.</p>
+            </div>
+            <div class="card">
+              <h3>Responsive</h3>
+              <p>The layout adapts to narrow screens and keeps content readable on phones.</p>
+            </div>
+            <div class="card">
+              <h3>Accessible</h3>
+              <p>Semantic markup, clear headings, and good contrast make this usable for many users.</p>
+            </div>
+            <div class="card">
+              <h3>Tiny</h3>
+              <p>Single-file static page — easy to edit and extend for demos or tests.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="articles">
+          <h2>Long article — scroll to read</h2>
+          <div class="article">
+            <h3>Introduction</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.</p>
+            <div class="large-image" role="img" aria-label="Decorative gradient image"></div>
+
+            <h3>Background</h3>
+            <p>Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor.</p>
+
+            <h3>Details</h3>
+            <p>Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa.</p>
+
+            <h3>Deep dive</h3>
+            <p>Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum. Nulla metus metus, ullamcorper vel, tincidunt sed, euismod in, nibh. Quisque volutpat condimentum velit.</p>
+
+            <p>More content follows to ensure the page is long enough to scroll several screen heights.</p>
+
+            <!-- Repeated blocks to lengthen the page -->
+            <div style="height:12px"></div>
+            <div class="grid-2">
+              <div>
+                <h4>Section A</h4>
+                <p>Nulla facilisi. Integer lacinia sollicitudin massa. Cras metus. Sed aliquet risus a tortor. Integer id quam.</p>
+                <p>Suspendisse in justo eu magna luctus suscipit. Sed lectus. Integer euismod lacus luctus magna. Quisque cursus, metus vitae pharetra auctor, sem massa mattis sem, at interdum magna augue eget diam.</p>
+              </div>
+              <div>
+                <h4>Section B</h4>
+                <p>Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+                <p>Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus.</p>
+              </div>
+            </div>
+
+            <div style="height:18px"></div>
+            <h3>Continuation</h3>
+            <p>Morbi in dui quis est pulvinar ullamcorper. Nulla facilisi. Integer lacinia sollicitudin massa. Cras metus. Sed aliquet risus a tortor. Integer id quam. Suspendisse in justo eu magna luctus suscipit.</p>
+
+            <h3>Conclusion</h3>
+            <p>Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.</p>
+
+            <p style="margin-top:18px;color:var(--muted)">End of article — keep scrolling for footer examples and contact information below.</p>
+          </div>
+        </section>
+
+        <section id="more">
+          <h2>Extra content — testimonials & FAQs</h2>
+          <div class="cards">
+            <div class="card">
+              <h3>Testimonial</h3>
+              <p>“This tiny demo helped us validate serving static pages with Express.” — Jane Doe</p>
+            </div>
+            <div class="card">
+              <h3>FAQ</h3>
+              <p>Q: Can I use this in production? A: It's a demo; for production add security, caching and monitoring.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <div class="article">
+            <p>Want to run this locally? Start your Express server and open this page at <strong>http://localhost:3000/</strong> (or the port your app uses).</p>
+            <p>Replace this text with real contact info or a contact form as needed.</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="muted">© "HelloExpress" · A minimal static example served by Express</div>
+          <div class="muted">Built for demo & testing · Last updated: 2026</div>
+        </div>
+      </div>
+    </footer>
 
     <script
-            src="http://localhost:3000/v2.js"
+            src="https://maira-nonrectified-unobviously.ngrok-free.dev/loader.v0.1.0.js"
             async
-            data-widget-position="bottom-right"
             data-integration-id="1e441378-322f-451c-ac0d-795447946716"
 
     ></script>
